@@ -1,0 +1,11 @@
+{% extends "dulciuri/baza.html" %}
+
+{% block continut %}
+    <h1>Înregistrare</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ formular.as_p }}
+        <button type="submit">Creează cont</button>
+    </form>
+{% endblock %}

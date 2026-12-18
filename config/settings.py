@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'dulciuri.apps.DulciuriConfig',
     'django.contrib.postgres',
+    'django.contrib.sitemaps',
 ]
 
 MIDDLEWARE = [
@@ -59,13 +60,14 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'dulciuri' / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'dulciuri.context_processors.date_firma',
             ],
         },
     },
@@ -128,9 +130,18 @@ STATIC_URL = 'static/'
 
 MAILERS = {
     'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+        'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
+        'OPTIONS': {
+            'host': 'smtp.gmail.com',
+            'port': 587,
+            'username': 'mariodjango2026@gmail.com',
+            'password': 'fzqxrolwshkhhvxs',
+            'use_tls': True,
+        },
     },
 }
+
+DEFAULT_FROM_EMAIL = 'Da-Boss <mariodjango2026@gmail.com>'
 
 DATABASES = {
     'default': {
@@ -154,3 +165,36 @@ MESSAGE_TAGS = {
     message_constants.WARNING: 'warning',
     message_constants.ERROR: 'fail',
 }
+
+# L2.Task2.Ex6
+DATE_FIRMA = {
+    'nume': 'Magazin de Dulciuri',
+    'an_infiintare': 2026,
+    'telefon': '0729839039',
+    'adresa': 'Bucuresti, Romania',
+    'email': 'bonbon@example.com',
+    'program': 'Luni - Vineri, 09:00 - 18:00'
+}
+
+
+
+AUTH_USER_MODEL = 'dulciuri.Utilizator'
+#laborator 9 2.1 TASKURI PROGRAMATE folosit 1440 min 24h user nu confirma email cont sters
+INTERVAL_STERGERE = 2
+VECHIME_CONT = 1440
+#lab 9 2.2 NEWSLETTER
+#in fiecare luni la ora 10 utilizatorii inregistrati de mai mult de 60 min vor primi un newsletter
+ZI_NEWSLETTER = 'monday'
+ORA_NEWSLETTER = '10:00'
+VECHIME_NEWSLETTER = 60
+TEST_NEWSLETTER = False
+
+# lab9 2.3 verifica stocul o data la 5 min si daca este mai mic de 10 da un warning STOC REDUS
+INTERVAL_STOC = 5
+STOC_MINIM = 10
+#verifica oferte - identifica ofertele expirate
+ZI_VERIFICARE_OFERTE = 'friday'
+ORA_VERIFICARE_OFERTE = '09:00'
+
+# Laborator 8 task 1
+N_MAX_403 = 5

@@ -1,0 +1,18 @@
+{% extends "dulciuri/baza.html" %}
+
+{% block continut %}
+
+<h1>Profilul meu</h1>
+
+<p>Username: {{ date.username }}</p>
+<p>Nume: {{ date.nume }}</p>
+<p>Prenume: {{ date.prenume }}</p>
+<p>Email: {{ date.email }}</p>
+<p>Telefon: {{ date.telefon }}</p>
+<p>Tara: {{ date.tara|default:"Necompletat" }}</p>
+<p>Judet: {{ date.judet|default:"Necompletat" }}</p>
+<p>Oras: {{ date.oras|default:"Necompletat" }}</p>
+<p>Strada: {{ date.strada|default:"Necompletat" }}</p>
+<a href="{% url 'schimba_parola' %}">Schimba parola</a>
+<a href="{% url 'editeaza_profil' %}">Editeaza profilul</a>
+{% endblock %}

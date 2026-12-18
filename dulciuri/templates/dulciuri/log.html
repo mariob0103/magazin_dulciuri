@@ -1,0 +1,69 @@
+{% extends "dulciuri/baza.html" %}
+
+{% block titlu %}Istoric accesari{% endblock %}
+
+{% block continut %}
+<h1>Istoric accesari</h1>
+
+{% if tabel %}
+    <table border="1">
+        <tr>
+            {% for coloana in coloane %}
+                <th>{{ coloana }}</th>
+            {% endfor %}
+        </tr>
+
+        {% for rand in randuri %}
+            <tr>
+                {% for valoare in rand %}
+                    <td>{{ valoare }}</td>
+                {% endfor %}
+            </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <ul>
+        {% for accesare in lista %}
+            <li>ID: {{ accesare.id }} -
+                URL: {{ accesare.url }} -
+                Data: {{ accesare.data }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+{% if mesaj %}
+    <p style="color:red">{{ mesaj }}</p>
+{% endif %}
+
+{% if afiseaza_numar %}
+    <h2>Numar accesari</h2>
+    <p>{{ numar_accesari }}</p>
+{% endif %}
+
+{% if afiseaza_detalii %}
+    <h2>Data si ora accesarilor</h2>
+    <ul>
+        {% for accesare in accesari %}
+            <li>{{ accesare.data }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+<h2>Parametri</h2>
+<p>Numar parametri: {{ parametri|length }}</p>
+
+<ul>
+    {% for nume in parametri %}
+        <li>{{ nume }}</li>
+    {% endfor %}
+</ul>
+
+<h2>Statistici pagini</h2>
+
+<p>Cele mai accesate pagini:
+    {{ pagini_maxim|join:", " }} ({{ maxim }} accesari)</p>
+
+<p>Cele mai putin accesate pagini:
+    {{ pagini_minim|join:", " }} ({{ minim }} accesari)</p>
+
+{% endblock %}

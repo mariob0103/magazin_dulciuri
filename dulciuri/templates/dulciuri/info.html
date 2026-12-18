@@ -1,0 +1,12 @@
+{% extends "dulciuri/baza.html" %}
+
+{% block titlu %}Informatii despre server{% endblock %}
+
+{% block continut %}
+<h1>Informatii despre server</h1>
+
+<h2>Data si ora</h2>
+
+{{ data_final|safe }}
+
+{% endblock %}

@@ -1,6 +1,6 @@
 
 {% extends "dulciuri/baza.html" %}
-
+{% load static %}
 {% block titlu %}Acasa - Magazin de dulciuri{% endblock %}
 
 {% block continut %}
@@ -20,8 +20,12 @@
 
 <section id="prezentare">
     <h2>Prezentare</h2>
+
+    <img src="{% static 'dulciuri/imagini/dulciuri.jpg' %}"
+        alt="Sortiment de dulciuri" width="400">
+
     <p>Magazinul nostru ofera ciocolata, bomboane,
-    prajituri si alte deserturi.</p>
+        prajituri si alte deserturi.</p>
 </section>
 
 <section id="categorii">
@@ -44,6 +48,7 @@
     <p>Aici vor fi prezentate dulciurile recomandate.</p>
 </section>
 
+<p>{{ mesaj_permisiune }}</p>
 
 {% endblock %}
 

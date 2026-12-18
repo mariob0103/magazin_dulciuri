@@ -1,0 +1,27 @@
+{% extends "dulciuri/baza.html" %}
+
+{% block titlu %}Eroare 403{% endblock %}
+
+{% block continut %}
+
+    {% if user.is_authenticated %}
+        <p>Salut {{ user.username }}</p>
+    {% else %}
+        <p>Salut preastimate anonim</p>
+    {% endif %}
+
+    <h1>{{ titlu|default:"Eroare 403" }}</h1>
+
+    <p>Nu este permis accesul la resursa curenta.</p>
+
+    <p>{{ mesaj_personalizat }}</p>
+
+    <p>Numar accesari interzise: {{ nr_accesari }}</p>
+
+    {% if nr_accesari > N_MAX_403 %}
+        <p class="atentionare_403">
+            Atentie! Ati depasit numarul maxim de accesari interzise!
+        </p>
+    {% endif %}
+
+{% endblock %}

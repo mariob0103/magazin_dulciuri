@@ -1,0 +1,20 @@
+{% extends "dulciuri/baza.html" %}
+
+{% block continut %}
+
+<h1>{{ produs.nume }}</h1>
+
+{% if produs.imagine %}
+    <img src="{{ produs.imagine.url }}" alt="{{ produs.nume }}" width="250">
+{% endif %}
+
+<p>Descriere: {{ produs.descriere }}</p>
+<p>Pret: {{ produs.pret }} lei</p>
+<p>Aroma: {{ produs.aroma }}</p>
+<p>Brand: {{ produs.brand }}</p>
+<p>Categorie: {{ produs.categorie }}</p>
+<p>Continut: {{ produs.continut|join:", " }}</p>
+
+<a href="{% url 'produse' %}">Inapoi la produse</a>
+
+{% endblock %}

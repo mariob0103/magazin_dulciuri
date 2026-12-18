@@ -1,0 +1,16 @@
+{% extends "dulciuri/baza.html" %}
+
+{% block continut %}
+
+<h1>Editare profil</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ formular.as_p }}
+
+    <button type="submit">Salveaza modificarile</button>
+</form>
+
+<a href="{% url 'profil' %}">Inapoi la profil</a>
+
+{% endblock %}

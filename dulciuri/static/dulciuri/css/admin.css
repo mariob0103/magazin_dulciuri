@@ -1,0 +1,27 @@
+:root {
+    --primary: #70432e;
+    --secondary: #70432e;
+    --primary-fg: white;
+    --body-bg: #f4e9d8;
+    --body-fg: #543b2a;
+    --header-bg: #70432e;
+    --header-color: white;
+    --breadcrumbs-bg: #70432e;
+    --breadcrumbs-fg: white;
+    --selected-row: #e8d19c;
+    --link-fg: #70432e;
+}
+
+#nav-sidebar {
+    background-color: #ead8bf;
+}
+
+#branding h1 {
+    font-weight: bold;
+    --branding-color:red;
+}
+
+#result_list tbody tr:has(input.action-select:checked) th,
+#result_list tbody tr:has(input.action-select:checked) td {
+    background-color: #e8d19c;
+}

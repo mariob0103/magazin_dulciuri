@@ -1,0 +1,29 @@
+{% extends "dulciuri/baza.html" %}
+
+{% block continut %}
+
+<h1>{{ titlu }}</h1>
+
+<p>{{ obiect.descriere|default:"" }}</p>
+
+{% if obiect.website %}
+    <p>Website: {{ obiect.website }}</p>
+{% endif %}
+
+{% if obiect.discount != None %}
+    <p>Reducere: {{ obiect.discount }}%</p>
+{% endif %}
+
+<h2>Produse asociate</h2>
+
+{% for produs in obiect.produse.all %}
+    <p>
+        <a href="{{ produs.get_absolute_url }}">
+            {{ produs.nume }}
+        </a>
+    </p>
+{% empty %}
+    <p>Nu exista produse asociate.</p>
+{% endfor %}
+
+{% endblock %}

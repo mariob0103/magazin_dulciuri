@@ -7,6 +7,7 @@
 
     <title>{% block titlu %}Magazin de dulciuri{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'dulciuri/css/nav.css' %}">
+    <link rel="stylesheet" href="{% static 'dulciuri/css/mesaje.css' %}">
 </head>
 
 <body>
@@ -31,10 +32,13 @@
             <li><a href="{% url 'produse' %}">Produse</a></li>
 
             <li><a href="{% url 'despre' %}">Despre noi</a>
-                <ul>
-                    <li><a href="{% url 'istoric' %}">Istoric</a></li>
-                </ul>
-            </li>
+    <ul>
+        <li><a href="{% url 'despre' %}#misiune">Misiunea noastra</a></li>
+        <li><a href="{% url 'despre' %}#calitate">Calitatea produselor</a></li>
+    </ul>
+</li>
+
+<li><a href="{% url 'istoric' %}">Istoric</a></li>
 
             <li><a href="{% url 'contact' %}">Contact</a></li>
             <li><a href="{% url 'cos_virtual' %}">Cos virtual</a></li>
@@ -44,17 +48,52 @@
             <li><a href="{% url 'mesaje' %}">Mesaje</a></li>
         </ul>
     </nav>
+    <div class="meniu-cont">
+        {% if user.is_authenticated %}
+
+        <span>Salut, {{ user.username }}!</span>
+
+        <a href="{% url 'profil' %}">Profilul meu</a>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Deconectare</button>
+        </form>
+
+        {% else %}
+
+        <a href="{% url 'login' %}">Autentificare</a>
+        <a href="{% url 'inregistrare' %}">Inregistrare</a>
+
+        {% endif %}
+    </div>
 </header>
 
 
     <main>
-        {% block continut %}
-        {% endblock %}
-    </main>
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li class="{{ message.tags }}">
+                    {{ message }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% block continut %}
+    {% endblock %}
+</main>
 
     <footer>
-        <p>Magazin de dulciuri - Toate drepturile rezervate.</p>
-    </footer>
+    <p>&copy; {{ firma.an_infiintare }} {{ firma.nume }}.
+        Toate drepturile rezervate.</p>
+    <p>Sediu: {{ firma.adresa }}</p>
+    <p>Telefon: {{ firma.telefon }}</p>
+    <p>Email: {{ firma.email }}</p>
+    <p>Program: {{ firma.program }}</p>
+    <p>IP-ul dumneavoastra: {{ request.ip_client }}</p>
+</footer>
 
 </body>
 </html>

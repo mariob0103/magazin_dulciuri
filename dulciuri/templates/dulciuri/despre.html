@@ -1,0 +1,20 @@
+{% extends "dulciuri/baza.html" %}
+{% load static %}
+{% block titlu %}Despre noi{% endblock %}
+
+{% block continut %}
+<h1>Despre noi</h1>
+<img src="{% static 'dulciuri/imagini/magazin.jpg' %}"
+    alt="Magazinul nostru de dulciuri" width="400">
+<section id="misiune">
+    <h2>Misiunea noastra</h2>
+    <p>Ne dorim sa oferim clientilor o gama variata
+        de dulciuri la preturi accesibile.</p>
+</section>
+
+<section id="calitate">
+    <h2>Calitatea produselor</h2>
+    <p>Selectam cu atentie produsele si brandurile
+        pentru a satisface preferintele clientilor nostri.</p>
+</section>
+{% endblock %}

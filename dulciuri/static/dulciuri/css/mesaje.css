@@ -1,0 +1,40 @@
+.messages {
+    list-style: none;
+    padding: 0;
+}
+
+.messages li {
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+}
+
+.messages .debug {
+    background-color: #e5e5e5;
+    color: #424242;
+    border-left: 5px solid #777777;
+}
+
+.messages .info {
+    background-color: #dcebf5;
+    color: #245c81;
+    border-left: 5px solid #4388b5;
+}
+
+.messages .success {
+    background-color: #e2eedc;
+    color: #285d29;
+    border-left: 5px solid #548f46;
+}
+
+.messages .warning {
+    background-color: #fff0cb;
+    color: #806019;
+    border-left: 5px solid #d6a53c;
+}
+
+.messages .fail {
+    background-color: #f5dddd;
+    color: #8c2525;
+    border-left: 5px solid #b44141;
+}

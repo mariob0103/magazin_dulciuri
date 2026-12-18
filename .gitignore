@@ -8,3 +8,8 @@ backup.bat
 .env
 .vscode/
 media/
+backup_complet_lab6.sql
+backup_produse.sql
+migrari_vechi/
+.env
+.venv/
